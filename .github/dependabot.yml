@@ -17,6 +17,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # "ci:" updates don't make a release.
+    commit-message:
+      prefix: "ci"
     groups:
       github-actions:
         patterns: ["*"]

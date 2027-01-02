@@ -26,3 +26,4 @@ A general-purpose bridge for anyone's car. It holds no policy and publishes only
 - Stay a generic bridge: no presets, schedules or house-specific defaults. Expose API capabilities as commands; never send them automatically (force refresh, charge start/stop are user-triggered only).
 - After a library bump, `tests/test_kia.py::test_library_status_path_uses_override_end_to_end` must still pass. It guards the location-off-by-default override.
 - `tests/test_kia_http.py` pins every request sent to Kia through the real library. Dependabot PRs auto-merge when it passes, so when a bump breaks it, read the library diff before changing an expected request; never loosen it to get green.
+- Merging to `main` publishes a release, and the PR title sets the version; see Releasing in the README.
