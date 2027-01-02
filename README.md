@@ -219,11 +219,19 @@ nickname, plate, dealer codes and location before it is committed.
 
 ## Releasing
 
-CI builds `kwv4/kia2mqtt:{version}` and `:latest` (amd64 + arm64) on a `v*` tag.
-`make bump` / `bump-minor` opens a release PR; after it merges, push the tag on
-its own (`git push origin vX.Y.Z`). Merged Dependabot pip/docker PRs tag the next
-patch automatically. `hyundai_kia_connect_api` is pinned exactly and bumped only
-through those PRs.
+Every merge to `main` is tested, tagged and published by CI as
+`kwv4/kia2mqtt:{version}` and `:latest` (amd64 + arm64). The PR title sets the version:
+
+| PR title | Release |
+|---|---|
+| `docs:`, `ci:`, `test:` | None |
+| `feat:` | Minor |
+| `!` before the colon, such as `feat!:` | Major |
+| Anything else | Patch |
+
+Don't push version tags by hand. Dependabot pip and docker PRs merge and release
+themselves once the tests pass. `hyundai_kia_connect_api` is pinned exactly and
+bumped only through those PRs. `latest` is also rebuilt weekly.
 
 ## License
 
